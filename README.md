@@ -1,4 +1,4 @@
-<p align="center"><img src="hb-classic-banner.svg" alt="Pebble Pal — A virtual stone companion; Honey Badger Universe" width="960"></p>
+<p align="center"><img src="hb-classic-banner.svg" alt="Pebble Pal — A virtual stone companion; Honey Badger Universe LLC" width="960"></p>
 
 # 🪨 Pebble Pal
 
