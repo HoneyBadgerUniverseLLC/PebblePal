@@ -2,6 +2,8 @@
 
 # 🪨 Pebble Pal
 
+*Honey Badger Universe LLC*
+
 A virtual pet stone companion app — feed, play, customize, and level up your very own pebble pal! Built with vanilla HTML/CSS/JS and available as a desktop app (Windows, macOS, Linux) and mobile app (iOS, Android).
 
 ![Pebble Pal](icons/icon.png)
