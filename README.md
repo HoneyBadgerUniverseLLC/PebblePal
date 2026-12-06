@@ -329,3 +329,5 @@ Pebble_Pal/
 ## License
 
 [MIT](LICENSE) — see the full license for permissions and conditions. 🪨
+
+Part of the [Honey Badger Universe workshop](https://github.com/James-HoneyBadger/James-HoneyBadger#philosophy--open-source-commitment). Built for curiosity; shared for anyone interested.
