@@ -3,6 +3,8 @@
 // ============================================================
 const { app, BrowserWindow, Menu, shell, dialog, ipcMain } = require("electron");
 const path = require("path");
+const { pathToFileURL } = require("node:url");
+const entryURL = pathToFileURL(path.join(__dirname, "index.html")).href;
 
 // Keep a global reference to avoid GC closing the window
 let mainWindow = null;
@@ -21,6 +23,7 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      additionalArguments: [`--pebblepal-version=${app.getVersion()}`],
     },
   });
 
@@ -64,8 +67,10 @@ function buildMenu() {
         {
           label: "Reset Rock",
           click: () => {
+            const window = mainWindow;
+            if (!window || window.isDestroyed()) return;
             dialog
-              .showMessageBox(mainWindow, {
+              .showMessageBox(window, {
                 type: "warning",
                 buttons: ["Cancel", "Reset"],
                 defaultId: 0,
@@ -74,10 +79,11 @@ function buildMenu() {
                 detail: "This will erase all progress and start fresh.",
               })
               .then(({ response }) => {
-                if (response === 1) {
-                  mainWindow.webContents.send("reset-game");
+                if (response === 1 && mainWindow === window && !window.isDestroyed()) {
+                  window.webContents.send("reset-game");
                 }
-              });
+              })
+              .catch(error => console.error("Reset confirmation failed:", error));
           },
         },
         { type: "separator" },
@@ -127,7 +133,7 @@ function buildMenu() {
             dialog.showMessageBox(mainWindow, {
               type: "info",
               title: "About Pebble Pal",
-              message: "Pebble Pal v1.0.0",
+              message: `Pebble Pal v${app.getVersion()}`,
               detail: "A virtual pebble pal companion.\nBecause everyone deserves a rock. 🪨",
             });
           },
@@ -162,9 +168,16 @@ app.on("window-all-closed", () => {
 
 // Security: prevent new window creation from links
 app.on("web-contents-created", (event, contents) => {
+  // This game has a single trusted local document. Do not let a link replace it.
+  contents.on("will-navigate", (event, url) => {
+    if (url !== entryURL) event.preventDefault();
+  });
+  contents.on("will-redirect", (event, url) => {
+    if (url !== entryURL) event.preventDefault();
+  });
   contents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith("https://") || url.startsWith("http://")) {
-      shell.openExternal(url);
+      shell.openExternal(url).catch(error => console.error("Cannot open link:", error));
     }
     return { action: "deny" };
   });
