@@ -11,6 +11,10 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("pebblePal", {
   platform: process.platform,
-  version: "1.0.0",
-  onReset: (cb) => ipcRenderer.on("reset-game", cb),
+  version: (process.argv.find(arg => arg.startsWith("--pebblepal-version=")) || "").slice("--pebblepal-version=".length),
+  onReset: (cb) => {
+    if (typeof cb !== "function") throw new TypeError("Reset callback must be a function");
+    // Do not expose the privileged Electron event or return ipcRenderer.
+    ipcRenderer.on("reset-game", () => cb());
+  },
 });
