@@ -13,7 +13,7 @@ How to build and publish Pebble Pal for every platform.
 
 ---
 
-## Desktop — Windows++++++++++                                                                                                                                                                                   
+## Desktop — Windows
 
 ### Build
 ```bash
@@ -23,8 +23,8 @@ npm run build:win
 ### Output
 ```
 dist/
-├── Pebble Pal Setup 1.0.0.exe    # NSIS installer
-└── Pebble Pal 1.0.0.exe          # Portable executable
+├── Pebble Pal Setup 1.2.1.exe    # NSIS installer
+└── Pebble Pal 1.2.1.exe          # Portable executable
 ```
 
 ### Distribution Options
@@ -55,7 +55,7 @@ npm run build:mac
 ### Output
 ```
 dist/
-└── Pebble Pal-1.0.0.dmg          # Disk image installer
+└── Pebble Pal-1.2.1.dmg          # Disk image installer
 ```
 
 ### Code Signing & Notarization (required for distribution)
@@ -69,7 +69,7 @@ dist/
 ```
 3. Notarize with Apple:
 ```bash
-xcrun notarytool submit "dist/Pebble Pal-1.0.0.dmg" \
+xcrun notarytool submit "dist/Pebble Pal-1.2.1.dmg" \
   --apple-id "your@email.com" \
   --password "app-specific-password" \
   --team-id "TEAMID" \
@@ -88,13 +88,13 @@ npm run build:linux
 ### Output
 ```
 dist/
-├── Pebble Pal-1.0.0.AppImage     # Universal portable app
-└── pebble-pal_1.0.0_amd64.deb   # Debian/Ubuntu package
+├── Pebble Pal-1.2.1.AppImage     # Universal portable app
+└── pebble-pal_1.2.1_amd64.deb   # Debian/Ubuntu package
 ```
 
 ### Distribution Options
 - **AppImage** — Universal, works on any distro. Users download and `chmod +x` to run.
-- **.deb** — Install with `sudo dpkg -i pet-rock_1.0.0_amd64.deb`
+- **.deb** — Install with `sudo dpkg -i pebble-pal_1.2.1_amd64.deb`
 - **Snap Store** — Requires snapcraft.yaml and Snap Store account (free)
 - **Flathub** — Requires Flatpak manifest and Flathub submission
 
@@ -110,7 +110,7 @@ dist/
 ### Step 1: Prepare the Build
 ```bash
 # On your Mac, in the project directory:
-npm install
+npm ci
 npm run ios:sync
 npm run ios:open       # Opens Xcode
 ```
@@ -119,7 +119,7 @@ npm run ios:open       # Opens Xcode
 1. Select the **App** target in the project navigator
 2. Go to **Signing & Capabilities** tab
 3. Check **Automatically manage signing**
-4. Select your **Team** (your Apple Developer account)
+4. Select James Temple’s personal Apple Developer team and verify the bundle identifier belongs to it. Keep team credentials out of Git.
 5. Xcode will auto-create provisioning profiles
 
 ### Step 3: Configure App Settings
@@ -128,8 +128,8 @@ In Xcode, under **General**:
 |---------|-------|
 | Display Name | Pebble Pal |
 | Bundle Identifier | com.pebblepal.app |
-| Version | 1.0.0 |
-| Build | 1 |
+| Version | 1.2.1 |
+| Build | 2 |
 | Deployment Target | iOS 15.0 |
 | Device Orientation | Portrait only |
 
@@ -159,11 +159,7 @@ Go to [App Store Connect](https://appstoreconnect.apple.com):
 5. **App Privacy**:
    - Data Collection: **No data collected** (localStorage is on-device only)
 
-6. **Screenshots** (required):
-   - 6.9" display (iPhone 16/17 Pro Max): 1320 × 2868 px — minimum 2 screenshots
-   - 6.5" display (iPhone 11 Pro Max): 1242 × 2688 px — minimum 2 screenshots
-   - 13" iPad (required — the target ships as a universal app, `TARGETED_DEVICE_FAMILY = "1,2"`): 2064 × 2752 px — minimum 2 screenshots
-   - Take screenshots using the Xcode Simulator → File → New Screen Shot
+6. **iPhone screenshots**. Capture the release build in portrait on the requested iPhone sizes. Verify the current requirements in App Store Connect.
 
 7. **Description**:
 ```
@@ -218,12 +214,12 @@ In Xcode:
 
 ### Prerequisites
 - **Android Studio** installed (any OS — Linux, macOS, or Windows)
-- **JDK 17+** installed
+- **JDK 21** installed
 - **Google Play Developer account** ($25 one-time) at [play.google.com/console](https://play.google.com/console)
 
 ### Step 1: Prepare the Build
 ```bash
-npm install
+npm ci
 npm run android:sync   # copies www/ and wires the Capacitor plugins into the Gradle project
 ```
 > **Required**: the generated files `android/capacitor.settings.gradle` and
@@ -359,7 +355,7 @@ works well) and paste the URL into App Store Connect and the Play Console.
 - [ ] Apple Developer account ($99/year)
 - [ ] Mac with Xcode
 - [ ] App icon (1024 × 1024, **opaque 8-bit RGB — no alpha channel**, or validation fails)
-- [ ] Screenshots: 6.9" and 6.5" iPhone **plus 13" iPad** (minimum 2 each)
+- [ ] iPhone screenshots and personal-account availability reviewed. Check Mac and Vision Pro availability before submission.
 - [ ] Description, keywords, category
 - [ ] Privacy policy URL
 - [ ] Age rating (4+)
@@ -367,7 +363,7 @@ works well) and paste the URL into App Store Connect and the Play Console.
 
 ### Google Play Store
 - [ ] Google Play Developer account ($25 one-time)
-- [ ] Android Studio + JDK 17+
+- [ ] Android Studio + JDK 21
 - [ ] Signed release `.aab` bundle
 - [ ] App icon (512 × 512)
 - [ ] Feature graphic (1024 × 500)

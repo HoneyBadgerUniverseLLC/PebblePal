@@ -6,10 +6,11 @@ A virtual pet rock. Feed it, polish it, play games, collect accessories and watc
 
 ![Pebble Pal](icons/icon.png)
 
-Desktop (Windows, macOS, Linux) and mobile (iOS, Android).
+Desktop (Windows, macOS, Linux) and mobile (iPhone, Android).
 
 ```sh
-npm install
+npm ci
+npm test
 npm start
 ```
 

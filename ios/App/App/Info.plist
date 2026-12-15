@@ -36,21 +36,11 @@
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
-	<key>UISupportedInterfaceOrientations~ipad</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
 	<!-- Status bar: light content (white icons) for dark app background -->
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleLightContent</string>
-	<!-- iPad pointer support -->
-	<key>UIApplicationSupportsIndirectInputEvents</key>
-	<true/>
 	<!-- Only uses standard/exempt encryption (HTTPS) — skips the upload question -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
