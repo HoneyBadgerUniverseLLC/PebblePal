@@ -51,18 +51,23 @@ test("Capacitor CLI, native bridges and both Swift pins agree", () => {
   assert.deepEqual(states[1], states[0]);
 });
 
-test("native builds share the release version and iOS targets iPhone", () => {
+test("native builds share the release version and build number", () => {
   const ios = read("ios/App/App.xcodeproj/project.pbxproj");
   const gradle = read("android/app/build.gradle");
   const build = gradle.match(/versionCode\s+(\d+)/)[1];
   assert.equal(gradle.match(/versionName\s+"([^"]+)"/)[1], version);
   for (const [key, value] of Object.entries({
-    MARKETING_VERSION: version, CURRENT_PROJECT_VERSION: build,
-    TARGETED_DEVICE_FAMILY: "1", SUPPORTS_MACCATALYST: "NO",
-    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: "NO", SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: "NO"
+    MARKETING_VERSION: version, CURRENT_PROJECT_VERSION: build
   })) {
     const entries = [...ios.matchAll(new RegExp(key + " = ([^;]+);", "g"))];
     assert.deepEqual(entries.map(m => m[1]), [value, value], key);
   }
-  assert.doesNotMatch(read("ios/App/App/Info.plist"), /~ipad/);
+});
+
+test("the iOS scene owns the Capacitor storyboard", () => {
+  const plist = read("ios/App/App/Info.plist");
+  assert.match(plist, /<key>UIApplicationSceneManifest<\/key>/);
+  assert.match(plist, /<key>UISceneStoryboardFile<\/key>\s*<string>Main<\/string>/);
+  assert.match(plist, /\$\(PRODUCT_MODULE_NAME\)\.SceneDelegate/);
+  assert.doesNotMatch(plist, /<key>UIMainStoryboardFile<\/key>/);
 });

@@ -119,7 +119,7 @@ npm run ios:open       # Opens Xcode
 1. Select the **App** target in the project navigator
 2. Go to **Signing & Capabilities** tab
 3. Check **Automatically manage signing**
-4. Select James Temple’s personal Apple Developer team and verify the bundle identifier belongs to it. Keep team credentials out of Git.
+4. Verify the team and bundle identifier for the intended distribution. Keep team credentials out of Git.
 5. Xcode will auto-create provisioning profiles
 
 ### Step 3: Configure App Settings
@@ -131,7 +131,7 @@ In Xcode, under **General**:
 | Version | 1.2.1 |
 | Build | 2 |
 | Deployment Target | iOS 15.0 |
-| Device Orientation | Portrait only |
+| Device Orientation | Portrait on iPhone |
 
 ### Step 4: Create App Store Listing
 Go to [App Store Connect](https://appstoreconnect.apple.com):
@@ -159,7 +159,7 @@ Go to [App Store Connect](https://appstoreconnect.apple.com):
 5. **App Privacy**:
    - Data Collection: **No data collected** (localStorage is on-device only)
 
-6. **iPhone screenshots**. Capture the release build in portrait on the requested iPhone sizes. Verify the current requirements in App Store Connect.
+6. **Screenshots**. Check the device families in the archive and capture the requested sizes for each supported family.
 
 7. **Description**:
 ```
@@ -355,7 +355,7 @@ works well) and paste the URL into App Store Connect and the Play Console.
 - [ ] Apple Developer account ($99/year)
 - [ ] Mac with Xcode
 - [ ] App icon (1024 × 1024, **opaque 8-bit RGB — no alpha channel**, or validation fails)
-- [ ] iPhone screenshots and personal-account availability reviewed. Check Mac and Vision Pro availability before submission.
+- [ ] Review supported devices, screenshots and availability before submission.
 - [ ] Description, keywords, category
 - [ ] Privacy policy URL
 - [ ] Age rating (4+)

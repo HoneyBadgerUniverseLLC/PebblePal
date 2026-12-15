@@ -35,7 +35,10 @@ android {
     }
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            // Only the explicit CI build may omit the release keystore.
+            if (project.findProperty("unsignedVerification") != "true") {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
