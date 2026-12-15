@@ -1,6 +1,6 @@
 {
   "name": "pebble-pal",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "A fun Pebble Pal virtual pet game",
   "main": "main.js",
   "scripts": {
@@ -16,14 +16,15 @@
     "ios:run": "npm run ios:sync && npx cap run ios",
     "android:sync": "npm run copy:web && npx cap sync android",
     "android:open": "npx cap open android",
-    "android:run": "npm run android:sync && npx cap run android"
+    "android:run": "npm run android:sync && npx cap run android",
+    "test": "node --test tests/desktop.test.cjs"
   },
   "author": "James",
   "license": "MIT",
   "devDependencies": {
-    "@capacitor/cli": "^8.5.3",
-    "electron": "^40.8.0",
-    "electron-builder": "^26.8.1"
+    "@capacitor/cli": "8.7.1",
+    "electron": "^42.11.18",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "com.pebblepal.app",
@@ -59,7 +60,8 @@
         "deb"
       ],
       "icon": "icons/icon.png",
-      "category": "Game"
+      "category": "Game",
+      "maintainer": "Honey Badger Universe LLC"
     },
     "nsis": {
       "oneClick": true,
@@ -67,10 +69,18 @@
     }
   },
   "dependencies": {
-    "@capacitor/android": "^8.5.3",
-    "@capacitor/core": "^8.5.3",
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1",
     "@capacitor/haptics": "^8.0.2",
-    "@capacitor/ios": "^8.5.3",
+    "@capacitor/ios": "8.7.1",
     "@capacitor/local-notifications": "^8.3.1"
-  }
+  },
+  "overrides": {
+    "tar": "8.1.7",
+    "glob": "14.0.6",
+    "minimatch@>=7": "11.0.13",
+    "cross-spawn": "7.1.2",
+    "@xmldom/xmldom": "0.8.15"
+  },
+  "homepage": "https://github.com/HoneyBadgerUniverseLLC/PebblePal"
 }

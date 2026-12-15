@@ -9,7 +9,8 @@ A virtual pet rock. Feed it, polish it, play games, collect accessories and watc
 Desktop (Windows, macOS, Linux) and mobile (iOS, Android).
 
 ```sh
-npm install
+npm ci
+npm test
 npm start
 ```
 
